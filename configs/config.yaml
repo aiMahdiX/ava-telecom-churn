@@ -1,0 +1,76 @@
+# Configuration for Ava Telecom Churn Prediction
+# Adjust these values based on your specific requirements
+
+# Data configuration
+data:
+  train_file: "train.csv"
+  test_file: "test.csv"
+  data_directory: "data"
+
+# Feature engineering configuration
+feature_engineering:
+  text_processing:
+    max_features: 5000
+    ngram_range: [1, 2]
+    vectorizer: "tfidf"
+  
+  dimensionality_reduction:
+    method: "svd"
+    n_components: 50
+  
+  imputation:
+    numerical_strategy: "median"
+    categorical_strategy: "mode"
+
+# Model configuration
+model:
+  primary_model: "lightgbm"
+  fallback_model: "randomforest"
+  
+  lightgbm:
+    n_estimators: 1000
+    learning_rate: 0.05
+    max_depth: 7
+    num_leaves: 31
+    min_child_samples: 20
+    early_stopping_rounds: 50
+  
+  randomforest:
+    n_estimators: 300
+    max_depth: 15
+    min_samples_split: 5
+    min_samples_leaf: 2
+    n_jobs: -1
+
+# Cross-validation configuration
+cv:
+  method: "stratified_kfold"
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+
+# Evaluation metrics
+evaluation:
+  primary_metric: "roc_auc"
+  additional_metrics:
+    - "precision"
+    - "recall"
+    - "f1"
+    - "confusion_matrix"
+
+# Output configuration
+output:
+  submission_file: "submission.csv"
+  model_file: "model.pkl"
+  output_directory: "output"
+  save_predictions: true
+  save_feature_importance: true
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "churn_prediction.log"
+
+# Random seed for reproducibility
+random_state: 42

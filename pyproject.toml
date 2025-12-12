@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ava-telecom-churn"
+version = "1.0.0"
+description = "Professional ML solution for customer churn prediction at Ava Telecom"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Organization", email = "contact@example.com"}
+]
+
+keywords = ["machine-learning", "churn-prediction", "telecommunications", "customer-retention"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "scikit-learn>=1.0.0",
+    "pandas>=1.3.0",
+    "numpy>=1.21.0",
+    "lightgbm>=3.3.0",
+    "joblib>=1.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov>=2.12.0",
+    "black>=21.0",
+    "flake8>=3.9.0",
+    "mypy>=0.910",
+    "isort>=5.9.0",
+]
+
+test = [
+    "pytest>=6.0",
+    "pytest-cov>=2.12.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/aiMahdiX/ava-telecom-churn"
+Documentation = "https://github.com/aiMahdiX/ava-telecom-churn/wiki"
+"Bug Tracker" = "https://github.com/aiMahdiX/ava-telecom-churn/issues"
+"Source Code" = "https://github.com/aiMahdiX/ava-telecom-churn"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.black]
+line-length = 99
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.isort]
+profile = "black"
+line_length = 99
