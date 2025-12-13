@@ -233,7 +233,7 @@ This solution is provided as-is. Performance depends on data quality and feature
 
 ## 📧 Contact
 
-For questions or support, please open an issue on GitHub or contact contact@example.com.
+For questions or support, please open an issue on GitHub or contact aimahdix@outlook.com.
 
 ---
 
